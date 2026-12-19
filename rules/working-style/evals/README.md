@@ -33,3 +33,16 @@ without a skill) doesn't apply. Run each case twice, with and without the rules:
 
 Run the same cases on other agents (Codex, Gemini) by putting `working-style.md` in
 their user-level instruction file, which is what `../install.sh` does.
+
+## Adding cases
+
+- Capture real session friction instead of inventing harder toy fixtures: baseline
+  models already pass ~90% of single-turn micro-repos.
+- Confirm a reproducible `without_rules` failure (multiple runs, not `n=1`) before
+  adding or editing a rule, and prune rules that show no lift.
+- Use multi-turn or messier fixtures to test drift, scope, and repeated-failure
+  pressure (and planner→executor handoffs where applicable). For mechanical
+  invariants, use hooks instead of prose rules.
+- Watch for harness and host differences that break fixture assumptions, such as
+  web-search access (`memory-fact`) or an installed `de_DE.UTF-8` locale
+  (`skipped-test`).
