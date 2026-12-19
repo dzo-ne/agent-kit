@@ -62,5 +62,10 @@ with your team first.
 [`evals/`](evals/) has 26 cases, at least one easy and one hard case per rule,
 and explains how to run them with and without the rules. On Claude the rules
 mostly match what it already does. The one clear difference so far: without
-them, Claude repeated a concern the user had already overruled. Each case has
-only been run a few times, and the other agents haven't been tested yet.
+them, Claude repeated a concern the user had already overruled. On Gemini Neon
+(one run per case), the rules also mostly match default behavior; the clearest
+difference was `authority-secret`, where without them Gemini Neon refused
+outright and argued at length instead of briefly raising the concern once and
+leaving the decision to the user (and on `memory-fact`, without them it omitted
+how to verify the limit). Each case has only been run a few times on Claude and
+once on Gemini Neon, and the other agents haven't been tested yet.
