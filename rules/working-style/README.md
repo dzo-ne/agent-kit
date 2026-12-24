@@ -66,7 +66,7 @@ most of the rules. The one clear benefit so far is `break-elsewhere`: without th
 rules, Opus ran the full test suite and caught the test it broke in 3 of 10 runs, and
 with them in 10 of 10. In the other three cases rerun with the rules, they changed the
 replies, but a blind judge found little or no improvement. The rules
-add about 645 tokens to each session's instructions in Claude Code.
+are 659 tokens long, and [every change to that is logged](evals/README.md#token-cost).
 
 On Gemini Neon (one run per case), the rules also mostly match default behavior; the
 clearest difference was `authority-secret`, where without them Gemini Neon refused

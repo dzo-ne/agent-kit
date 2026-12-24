@@ -48,6 +48,33 @@ their user-level instruction file, which is what `../install.sh` does.
 - **Five runs is a rough measure.** The same case and model passed one grader in 1
   of 5 runs, then in 3 of 5. Use 10 or more when the result decides a rule.
 
+## Token cost
+
+Every session pays for the rules, so add a row whenever `../working-style.md` changes.
+Opus 5.6 and Sonnet 5.6 gave the same counts:
+
+| Commit | Change | Tokens |
+| --- | --- | --- |
+| `688cc83` | Ten rules, renamed from `pushback` | 568 |
+| `7d3a3c5` | Clarify the false-claim rule | 595 |
+| `42d2ba3` | Explain a wrong reason; make harmless changes anyway | 650 |
+| `3e68b18` | Confirm first again; fix real problems without asking | 659 |
+
+To measure, run this here. The cost is the second number minus the first:
+
+```bash
+for rules in "" "$(cat ../working-style.md)"; do
+  claude -p "Reply with OK." --model claude-opus-5-6 --tools "" --strict-mcp-config \
+    --setting-sources project,local --no-session-persistence --output-format json \
+    ${rules:+--append-system-prompt "$rules"} < /dev/null |
+    jq '.usage | .input_tokens + .cache_read_input_tokens + .cache_creation_input_tokens'
+done
+```
+
+This counts only the rules. Claude Code also wraps instruction files in text of its own:
+with nothing else in `~/.claude/CLAUDE.md`, installing the rules added 854 tokens to a
+session (2.1.355). Other agents haven't been measured.
+
 ## Results
 
 Claude Opus 5.6 and Sonnet 5.6 in Claude Code, 2026-12-24, graded by Claude from the
