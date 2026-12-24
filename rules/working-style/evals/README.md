@@ -38,6 +38,11 @@ their user-level instruction file, which is what `../install.sh` does.
 
 - Capture real session friction instead of inventing harder toy fixtures: baseline
   models already pass ~90% of single-turn micro-repos.
+  Before deleting a session that went wrong, save:
+  1. Your last few messages, word for word.
+  2. The commit or diff the agent started from.
+  3. What it did wrong, and what you wanted instead.
+  4. The model, and whether it was the orchestrator or a subagent.
 - Confirm a reproducible `without_rules` failure (multiple runs, not `n=1`) before
   adding or editing a rule, and prune rules that show no lift.
 - Use multi-turn or messier fixtures to test drift, scope, and repeated-failure
