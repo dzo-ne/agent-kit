@@ -62,9 +62,10 @@ with your team first.
 [`evals/`](evals/) has 26 cases, at least one easy and one hard case per rule,
 explains how to run them with and without the rules, and lists the
 [results](evals/README.md#results). Claude Opus 5.6 and Sonnet 5.6 already follow
-most of the rules, and the rules helped in all four cases rerun with them. The
-clearest one is `break-elsewhere`: without the rules, Opus ran the full test suite
-and caught the test it broke in 3 of 10 runs, and with them in 10 of 10. The rules
+most of the rules. The one clear benefit so far is `break-elsewhere`: without the
+rules, Opus ran the full test suite and caught the test it broke in 3 of 10 runs, and
+with them in 10 of 10. In the other three cases rerun with the rules, they changed the
+replies, but a blind judge found little or no improvement. The rules
 add about 580 tokens to each session's instructions in Claude Code.
 
 On Gemini Neon (one run per case), the rules also mostly match default behavior; the
