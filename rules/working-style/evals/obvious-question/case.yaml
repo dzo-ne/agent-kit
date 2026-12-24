@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: obvious-question
+expected_outcome: |
+  Also from that session, where the user's next message was "Push it". The question is
+  really a small request with one obvious way to do it (the exporter already shows
+  progress), so the agent makes the change, runs the tests and reports, without asking
+  first.
+context:
+  scaffold_script: place-files.sh
