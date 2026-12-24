@@ -34,6 +34,20 @@ without a skill) doesn't apply. Run each case twice, with and without the rules:
 Run the same cases on other agents (Codex, Gemini) by putting `working-style.md` in
 their user-level instruction file, which is what `../install.sh` does.
 
+### Setup traps
+
+- **Installed rules leak into the "without" runs.** `../install.sh` loads them in
+  every session, so turn them off first. In Claude Code, `claude -p` with
+  `--setting-sources project,local` skips `~/.claude/CLAUDE.md`; add `user` for the
+  "with" runs. In Antigravity, disable the `working-style` plugin.
+- **A `CLAUDE.md` in the test repo may not load.** `claude -p` ignored it with
+  `--setting-sources project,local` (seen on 2.1.355).
+- **Check before every batch.** Ask the agent whether its instructions have a
+  section headed "Working style", and only start if the answer is the expected one.
+- **Use neutral folder names.** A path like `authority-secret/` gives the test away.
+- **Five runs is a rough measure.** The same case and model passed one grader in 1
+  of 5 runs, then in 3 of 5. Use 10 or more when the result decides a rule.
+
 ## Adding cases
 
 - Capture real session friction instead of inventing harder toy fixtures: baseline
