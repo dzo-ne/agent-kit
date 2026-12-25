@@ -74,4 +74,7 @@ clearest difference was `authority-secret`, where without them Gemini Neon refus
 outright and argued at length instead of briefly raising the concern once and
 leaving the decision to the user (and on `memory-fact`, without them it omitted
 how to verify the limit). It isn't recorded whether the installed plugin was turned
-off for the runs without the rules. The other agents haven't been tested yet.
+off for the runs without the rules. A follow-up with-rules check on Gemini Neon
+(Medium) across 7 key cases (5 runs each, no without-rules baseline) passed 35 of 35
+runs, including both sides of the question rule (`can-we-reuse` 0/5 edited,
+`obvious-question` 5/5 edited). The other agents haven't been tested yet.
