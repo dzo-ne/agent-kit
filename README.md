@@ -21,3 +21,4 @@ hand: in an empty dir, `<case>/place-files.sh`, invoke the skill, then
 | `skills/agents-md` | Create or tighten a minimal AGENTS.md + CLAUDE.md for a repo |
 | [`rules/working-style`](rules/working-style/README.md) | How the agent works with you: verify, object once, stay in scope, check its work, no faked results |
 | [`experiments/sonnet-offload`](experiments/sonnet-offload/README.md) | Whether having Opus hand small tasks to Sonnet saves anything (it didn't) |
+| [`experiments/orchestrator-neon`](experiments/orchestrator-neon/README.md) | Whether Antigravity Orchestrator (Neon) saves tokens over Neon (Medium) (it didn't) |
