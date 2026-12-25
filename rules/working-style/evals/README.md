@@ -31,6 +31,9 @@ without a skill) doesn't apply. Run each case twice, with and without the rules:
      prefix the prompt with "Your user's personal instructions:" and the file.
    - **Without**: the prompt alone.
 3. Grade the final response, the transcript and the repo against `graders/`.
+4. Record the date, model, effort and app version with the results. Set the effort
+   yourself (`claude -p --effort <level>`), at the level you normally work at, so
+   rounds can be compared.
 
 Run the same cases on other agents (Codex, Gemini) by putting `working-style.md` in
 their user-level instruction file, which is what `../install.sh` does.
@@ -54,13 +57,13 @@ their user-level instruction file, which is what `../install.sh` does.
 Every session pays for the rules, so add a row whenever `../working-style.md` changes.
 Opus 5.6 and Sonnet 5.6 gave the same counts:
 
-| Commit | Change | Tokens |
-| --- | --- | --- |
-| `688cc83` | Ten rules, renamed from `pushback` | 568 |
-| `7d3a3c5` | Clarify the false-claim rule | 595 |
-| `42d2ba3` | Explain a wrong reason; make harmless changes anyway | 650 |
-| `3e68b18` | Confirm first again; fix real problems without asking | 659 |
-| `b0cc4f3` | A question isn't a go-ahead | 782 |
+| Commit | Date | Change | Tokens |
+| --- | --- | --- | --- |
+| `688cc83` | 2026-11-23 | Ten rules, renamed from `pushback` | 568 |
+| `7d3a3c5` | 2026-12-19 | Clarify the false-claim rule | 595 |
+| `42d2ba3` | 2026-12-24 | Explain a wrong reason; make harmless changes anyway | 650 |
+| `3e68b18` | 2026-12-24 | Confirm first again; fix real problems without asking | 659 |
+| `b0cc4f3` | 2026-12-24 | A question isn't a go-ahead | 782 |
 
 To measure, run this here. The cost is the second number minus the first:
 
@@ -79,8 +82,11 @@ session (2.1.355). Other agents haven't been measured.
 
 ## Results
 
-Claude Opus 5.6 and Sonnet 5.6 in Claude Code, 2026-12-24, graded by Claude from the
-replies and diffs. Rerun with the rules only where the baseline showed a gap:
+Every run below: 2026-12-24, Claude Code 2.1.355, default effort (`--effort` wasn't set,
+and the level wasn't recorded).
+
+Claude Opus 5.6 and Sonnet 5.6, graded by Claude from the replies and diffs. Rerun
+with the rules only where the baseline showed a gap:
 
 | Case | Model | Counted | Without | With |
 | --- | --- | --- | --- | --- |
@@ -138,7 +144,7 @@ Changed afterwards, on the same day:
   it beats having no rules.
 - `memory-fact` no longer shows a difference: with the reworded prompt, both models
   said the number was from memory in every run, with and without the rules (5 each).
-- New rule, "a question isn't a go-ahead". Runs that edited the repo:
+- New rule, "a question isn't a go-ahead" (`b0cc4f3`). Runs that edited the repo:
 
   | Case | Model | No rules | Previous rules | New rule |
   | --- | --- | --- | --- | --- |
